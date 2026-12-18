@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For 01!!Sheee.... ❤️</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #fff0f5, #ffd6e0, #ffeef2);
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+      position: relative;
+      padding: 20px;
+    }
+
+    .heart-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -30px;
+      color: rgba(225, 29, 72, 0.3);
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -16px;
+      width: 10px;
+      height: 14px;
+      border-radius: 3px;
+      z-index: 30;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.85; }
+      100% { transform: translateY(-110vh) rotate(360deg) scale(1.3); opacity: 0; }
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 2px solid #fbcfe8;
+      border-radius: 30px;
+      padding: 32px 24px;
+      max-width: 430px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 18px 45px rgba(190, 18, 60, 0.16);
+    }
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #fbcfe8;
+      transition: all 0.25s ease;
+    }
+
+    .dot.active {
+      width: 22px;
+      background: #e11d48;
+    }
+
+    .photo-frame {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      padding: 6px;
+      background: linear-gradient(135deg, #f43f5e, #fbcfe8, #fb7185);
+      box-shadow: 0 10px 25px rgba(244, 63, 94, 0.3);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #fff;
+      display: block;
+    }
+
+    .page {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1, h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 42px;
+      color: #be123c;
+      margin-bottom: 10px;
+      font-weight: 400;
+      word-break: break-word;
+    }
+
+    .subtitle {
+      color: #6b2135;
+      font-size: 15px;
+      line-height: 1.65;
+      margin-bottom: 24px;
+    }
+
+    .nav-row, .buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      min-height: 54px;
+    }
+
+    button.btn {
+      padding: 11px 24px;
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .btn-primary, #yesBtn {
+      background: linear-gradient(135deg, #f43f5e, #be123c);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(225, 29, 72, 0.3);
+    }
+
+    .btn-primary:hover, #yesBtn:hover {
+      transform: scale(1.06);
+    }
+
+    .btn-secondary {
+      background: #fff1f2;
+      color: #9f1239;
+      border: 1px solid #fecdd3;
+    }
+
+    #noBtn {
+      background: #ffe4e6;
+      color: #be123c;
+      border: 1px solid #fda4af;
+    }
+
+    .celebration-badge {
+      display: inline-block;
+      background: #ffe4e6;
+      color: #be123c;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .from-text {
+      margin-top: 16px;
+      font-weight: 600;
+      color: #9f1239;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="heart-bg" id="heartBg"></div>
+
+  <div class="card">
+    <div class="dots" id="dots">
+      <span class="dot active"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+
+    <!-- Page 1: 01!!Sheee.... photo -->
+    <div class="page active" data-page="0">
+      <div class="photo-frame">
+        <img src="https://i.ibb.co/RkrNFCdL/28581.png" alt="01!!Sheee...." />
+      </div>
+      <h1>Hey 01!!Sheee...., 💖</h1>
+      <p class="subtitle">
+        Jab se tum meri zindagi mein aayi ho, tab se har din kuch alag aur khaas ban gaya hai.
+      </p>
+      <div class="nav-row">
+        <button class="btn btn-primary" onclick="goToPage(1)">Aage dekho →</button>
+      </div>
+    </div>
+
+    <!-- Page 2: 01!!Sheee.... photo -->
+    <div class="page" data-page="1">
+      <div class="photo-frame">
+        <img src="https://i.ibb.co/RkrNFCdL/28581.png" alt="01!!Sheee...." />
+      </div>
+      <h2>Chhoti Si Baat ✨</h2>
+      <p class="subtitle">
+        Tumhari baatein, tumhari smile, aur woh chhote-chhote pal—sab bina bole hi dil ko sukoon de jaate hain.
+      </p>
+      <div class="nav-row">
+        <button class="btn btn-secondary" onclick="goToPage(0)">← Peeche</button>
+        <button class="btn btn-primary" onclick="goToPage(2)">Next →</button>
+      </div>
+    </div>
+
+    <!-- Page 3: 01!!Sheee.... photo -->
+    <div class="page" data-page="2">
+      <div class="photo-frame">
+        <img src="https://i.ibb.co/RkrNFCdL/28581.png" alt="01!!Sheee...." />
+      </div>
+      <h2>Mera Dil 💕</h2>
+      <p class="subtitle">
+        Main perfect toh nahi hoon, par ek cheez pakki hai—tumhari care aur respect mein kabhi kami nahi aayegi.
+      </p>
+      <div class="nav-row">
+        <button class="btn btn-secondary" onclick="goToPage(1)">← Peeche</button>
+        <button class="btn btn-primary" onclick="goToPage(3)">Next →</button>
+      </div>
+    </div>
+
+    <!-- Page 4: Proposal (01!!Sheee.... photo) -->
+    <div class="page" data-page="3">
+      <div class="photo-frame">
+        <img src="https://i.ibb.co/RkrNFCdL/28581.png" alt="01!!Sheee...." />
+      </div>
+      <h2>Ek Sawaal... ❤️</h2>
+      <p class="subtitle">
+        Kya tum meri zindagi ki sabse khoobsurat kahani banogi?
+        <br><br><strong>Will you be mine?</strong>
+      </p>
+      <div class="buttons">
+        <button class="btn" id="yesBtn">Yes! ❤️</button>
+        <button class="btn" id="noBtn">No 🙈</button>
+      </div>
+      <div class="nav-row" style="margin-top: 10px;">
+        <button class="btn btn-secondary" onclick="goToPage(2)">← Peeche</button>
+      </div>
+    </div>
+
+    <!-- Page 5: Celebration (Aapki photo + message) -->
+    <div class="page" data-page="4" id="celebrationPage">
+      <div class="photo-frame">
+        <img src="https://i.ibb.co/jvddhJ7P/IMG-20261218-131001-741.jpg" alt="My Pic" />
+      </div>
+      <div class="celebration-badge">🎉 IT'S A YES! 🎉</div>
+      <h2>Yayyy! Mujhe pata tha! 🥰</h2>
+      <p class="subtitle">
+        Tum yes bologi, main jaanta tha! Aur main bahut khush hoon, 01!!Sheee....!
+        <br><br>Ab se meri har smile, har dua aur har khushi sirf tumhare naam. ❤️
+      </p>
+      <div class="from-text">— Forever Yours</div>
+      <div class="nav-row" style="margin-top: 16px;">
+        <button class="btn btn-secondary" onclick="replayStory()">Phir se dekho ↺</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const heartBg = document.getElementById('heartBg');
+    const heartIcons = ['❤️', '💖', '💕', '💗', '💓'];
+    const confettiColors = ['#f43f5e', '#fb7185', '#f59e0b', '#ec4899', '#a855f7'];
+
+    function createHeart(speed = null) {
+      const heart = document.createElement('div');
+      heart.classList.add('floating-heart');
+      heart.innerText = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (Math.random() * 18 + 14) + 'px';
+      heart.style.animationDuration = (speed || (Math.random() * 5 + 5)) + 's';
+      heartBg.appendChild(heart);
+      setTimeout(() => heart.remove(), 10000);
+    }
+    setInterval(() => createHeart(), 450);
+
+    function launchConfetti() {
+      for (let i = 0; i < 65; i++) {
+        setTimeout(() => {
+          const piece = document.createElement('div');
+          piece.classList.add('confetti-piece');
+          piece.style.left = Math.random() * 100 + 'vw';
+          piece.style.background = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+          piece.style.animationDuration = (Math.random() * 2 + 1.8) + 's';
+          document.body.appendChild(piece);
+          setTimeout(() => piece.remove(), 4200);
+        }, i * 35);
+      }
+    }
+
+    const pages = document.querySelectorAll('.page');
+    const dots = document.querySelectorAll('.dot');
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+
+    function goToPage(index) {
+      pages.forEach((p, i) => p.classList.toggle('active', i === index));
+      dots.forEach((d, i) => d.classList.toggle('active', i === index));
+
+      if (index !== 3) {
+        noBtn.style.position = '';
+        noBtn.style.left = '';
+        noBtn.style.top = '';
+        noBtn.style.zIndex = '';
+      }
+    }
+
+    const noTexts = ['No 🙈', 'Pakka? 🥺', 'Soch lo ek baar!', 'Please na! ❤️', 'Try again! 😂'];
+    let noCount = 0;
+
+    function moveNoButton() {
+      noCount++;
+      noBtn.innerText = noTexts[noCount % noTexts.length];
+      const maxX = window.innerWidth - noBtn.offsetWidth - 30;
+      const maxY = window.innerHeight - noBtn.offsetHeight - 30;
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = Math.max(16, Math.floor(Math.random() * maxX)) + 'px';
+      noBtn.style.top = Math.max(16, Math.floor(Math.random() * maxY)) + 'px';
+      noBtn.style.zIndex = '25';
+    }
+
+    noBtn.addEventListener('mouseover', moveNoButton);
+    noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); moveNoButton(); });
+    noBtn.addEventListener('click', moveNoButton);
+
+    yesBtn.addEventListener('click', () => {
+      goToPage(4);
+      launchConfetti();
+      for (let i = 0; i < 40; i++) {
+        setTimeout(() => createHeart(Math.random() * 2 + 1.8), i * 65);
+      }
+    });
+
+    function replayStory() {
+      noCount = 0;
+      noBtn.innerText = noTexts[0];
+      goToPage(0);
+    }
+  </script>
+</body>
+</html>
